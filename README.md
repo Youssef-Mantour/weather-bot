@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🌦️ Weather Bot
 
-## Getting Started
+A tiny Next.js chatbot: type any city name and it replies with that city's **current weather** — temperature, conditions, feels-like, humidity, and wind — in a conversational chat interface.
 
-First, run the development server:
+No API key required. Weather data comes from the free [Open-Meteo](https://open-meteo.com/) API (which also handles city geocoding), so the app runs instantly after cloning.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Demo
+
+Type `Tokyo`, `São Paulo`, or `New York` and the bot answers with a weather card:
+
+```
+📍 Tokyo, Japan
+☀️ 28°C
+Clear sky
+Feels 30°C   💧 62%   💨 11 km/h
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Getting started
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open [http://localhost:3000](http://localhost:3000) and start typing city names.
 
-## Learn More
+## How it works
 
-To learn more about Next.js, take a look at the following resources:
+- **`src/app/page.tsx`** — the client-side chat UI (message thread, input, loading state).
+- **`src/app/api/weather/route.ts`** — a server route that:
+  1. Geocodes the city name to coordinates via Open-Meteo's geocoding API.
+  2. Fetches current conditions for those coordinates.
+  3. Returns a clean JSON payload for the UI.
+- **`src/lib/weather-codes.ts`** — maps WMO weather codes to a description + emoji.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Tech stack
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- [Next.js](https://nextjs.org/) 16 (App Router)
+- React 19 + TypeScript
+- Tailwind CSS v4
+- [Open-Meteo](https://open-meteo.com/) for weather + geocoding (no key)
 
-## Deploy on Vercel
+## License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
